@@ -12,7 +12,7 @@ class Produk extends Model
         'nama_produk',
         'harga',
         'kategori',
-        'brand',
+        'image',
         'deskripsi'
     ];
 }

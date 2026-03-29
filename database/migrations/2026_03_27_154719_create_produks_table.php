@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('nama_produk');
             $table->integer('harga');
             $table->string('kategori');
-            $table->string('brand');
+            $table->string('image')->nullable();
             $table->string('deskripsi')->nullable();
             $table->timestamps();
         });

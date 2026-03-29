@@ -18,10 +18,11 @@ class ProdukFactory extends Factory
     public function definition(): array
     {
         return [
-            'nama_produk' => fake()->name(),
-            'harga' => fake()->numberBetween(5, true),
-            'kategori' => fake()->city(),
-            'foto' => fake()->image()
+            'nama_produk' => fake()->word(),
+            'harga' => fake()->numberBetween(10000, 100000),
+            'kategori' => fake()->randomElement(['makanan', 'minuman']),
+            'image' => fake()->image(),
+            'deskripsi' => fake()->sentence()
         ];
     }
 }

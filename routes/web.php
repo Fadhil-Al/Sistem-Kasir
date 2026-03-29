@@ -4,17 +4,9 @@ use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\TransaksiController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('login');
-});
+Route::get('/', [ProdukController::class, 'kasir'])->name('products.kasir');
 
-Route::get('/dashboard', function () {
-    return view('products.dashboard');
-});
-
-Route::get('/kasir', [ProdukController::class, 'kasir'])->name('products.kasir');
-
-Route::get('/produk', [ProdukController::class, 'index'])->name('products.produk');
+Route::get('/makanan', [ProdukController::class, 'index'])->name('products.produk');
 
 Route::post('/products', [ProdukController::class, 'store'])->name('products.store');
 Route::get('/produk/create', [ProdukController::class, 'create'])->name('products.create');
@@ -24,6 +16,7 @@ Route::put('/produk/{id}', [ProdukController::class, 'update'])->name('products.
 
 Route::delete('/produk/{id}', [ProdukController::class, 'destroy'])->name('products.destroy');
 
-Route::get('/transaksi', [TransaksiController::class, 'transaksi']);
+Route::post('/checkout', [TransaksiController::class, 'checkout']);
+Route::get('/transaksi', [TransaksiController::class, 'index']);
 
 

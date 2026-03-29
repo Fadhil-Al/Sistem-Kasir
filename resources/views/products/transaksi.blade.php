@@ -18,7 +18,7 @@
       <tbody>
         @foreach ($transaksi as $t)
 
-        @endforeach
+        
         <tr class="bg-neutral-primary">
           <th scope="row" class="px-6 py-4 font-medium text-heading whitespace-nowrap">
             {{ $t->kode_transaksi}}
@@ -31,6 +31,7 @@
           </td>
         </tr>
       </tbody>
+      @endforeach
     </table>
   </div>
 </x-sidebar>

@@ -13,10 +13,11 @@ return new class extends Migration
     {
         Schema::create('transaksi_details', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('transaksi_id');
-            $table->foreignId('produk_id');
+            $table->foreignId('transaksi_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('produk_id')->constrained()->cascadeOnDelete();;
             $table->integer('qty');
             $table->integer('harga');
+            $table->integer('subtotal');
             $table->timestamps();
         });
     }
